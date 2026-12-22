@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Michael B. Harman | Geospatial Resources &amp; Books</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --green:#34d399; --purple:#a78bfa; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; padding: 2rem 1rem; }
+    .wrap { max-width: 940px; margin: auto; }
+    header { text-align: center; margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid #334155; }
+    h1 { color: var(--accent); font-size: 2.2rem; }
+    h2 { font-size: 1.45rem; margin: 2.2rem 0 1rem; border-left: 4px solid var(--accent); padding-left: .75rem; }
+    .box, .card { background: var(--card); padding: 1.5rem; border-radius: 8px; border: 1px solid #334155; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+    .card { display: flex; flex-direction: column; justify-content: space-between; }
+    .card p { color: var(--muted); font-size: .95rem; margin: .6rem 0 1.2rem; }
+    .btn { display: inline-block; background: var(--accent); color: #0f172a; font-weight: 600; text-decoration: none; padding: .5rem 1rem; border-radius: 5px; text-align: center; }
+    .btn.green { background: var(--green); }
+    .btn.purple { background: var(--purple); }
+    footer { text-align: center; color: var(--muted); margin-top: 3rem; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Dr. Michael B. Harman</h1>
+      <p>Teaching Associate Professor of Geography • Applied Scientist • Author</p>
+    </header>
+
+    <h2>About Dr. Harman</h2>
+    <div class="box">
+      <p><strong>Dr. Michael B. Harman</strong> is a Teaching Associate Professor of Geography in the Department of Geology and Geography at West Virginia University and Program Coordinator for the university's online Master of Science in GIS and Spatial Analysis. In addition to writing textbooks and open-source resource materials for his students, he publishes timely, self-published geospatial academic works synthesizing certain parts of the scientific literature that need it, and he writes futuristic space opera science fiction set in <em>The Enduring Universe</em>.</p>
+    </div>
+
+    <h2>Geospatial &amp; AI Books</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <h3>Crossing the Geospatial Divide</h3>
+          <p>Explores what AI can automate in spatial analysis, where human terrain judgment remains vital, and how GIS education can adapt.</p>
+        </div>
+        <a href="https://amazon.com" class="btn">View on Amazon</a>
+      </div>
+      <div class="card">
+        <div>
+          <h3>GeoAI in QGIS</h3>
+          <p>A menu-driven guide to open-source machine learning and deep learning using QGIS tools, GeoAI plugins, GRASS, and SAGA.</p>
+        </div>
+        <a href="https://amazon.com" class="btn green">Buy on Amazon</a>
+      </div>
+    </div>
+
+    <h2 style="border-color: var(--purple);">The Enduring Universe (Space Opera Sci-Fi)</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <h3>Emergence: A Hardscrabble Space Life</h3>
+          <p>A grounded space opera story of space travel, survival, and unconventional families set within <em>The Enduring Universe</em>.</p>
+        </div>
+        <a href="https://walmart.com" class="btn purple">View Book</a>
+      </div>
+      <div class="card">
+        <div>
+          <h3>More Titles &amp; Releases</h3>
+          <p>Browse all space opera fiction and applied geospatial titles on Dr. Harman's official author storefront.</p>
+        </div>
+        <a href="https://amazon.com" class="btn purple">Author Page</a>
+      </div>
+    </div>
+
+    <h2>Student Resources &amp; GIS Plugins</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <h3>Student Lab Datasets &amp; Guides</h3>
+          <p>Public GeoPackages, shapefiles, and practical reference materials for spatial analysis students.</p>
+        </div>
+        <a href="#" class="btn">Coming Soon</a>
+      </div>
+      <div class="card">
+        <div>
+          <h3>Custom GIS Plugins</h3>
+          <p>Open-source QGIS tools and workflow scripts currently in development.</p>
+        </div>
+        <a href="#" class="btn">GitHub Repos</a>
+      </div>
+    </div>
+
+    <footer>&copy; 2026 Dr. Michael B. Harman</footer>
+  </div>
+</body>
+</html>
