@@ -338,9 +338,9 @@
     }
     .badge-row {
       display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      gap: 4cqw;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
       width: 100%;
     }
     .badge-row img {
@@ -350,8 +350,8 @@
       border-radius: 8px;
     }
     .badge-row span {
-      font-size: min(1.4rem, 6.6cqw);
-      font-weight: 800;
+      font-size: clamp(0.75rem, 4.8cqw, 0.95rem);
+      font-weight: 400;
       line-height: 1.2;
       white-space: nowrap;
       color: #002855;
@@ -679,7 +679,7 @@
       </a>
       <div class="badge-row">
         <img src="images/gisdegree_badge.png" width="299" height="300" alt="GISDegree.org Best Online GIS Master&rsquo;s Degrees" />
-        <span>Ranked #18,<br />March 2025</span>
+        <span>Ranked #18, March 2025</span>
       </div>
     </div>
 
