@@ -327,6 +327,33 @@
       gap: 1rem;
       margin: 1.25rem 0;
     }
+    .hot-release {
+      width: calc(100% + 2.5rem);
+      margin: 0 -1.25rem;
+      background-color: #00678c;
+    }
+    .hot-release img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .hot-release p {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3cqw;
+      padding: 0.6rem 0.75rem 1rem;
+      font-size: clamp(0.72rem, 5.3cqw, 1.05rem);
+      font-weight: 600;
+      line-height: 1.3;
+      color: #ffffff;
+    }
+    .hot-release svg {
+      flex: none;
+      width: 20cqw;
+      max-width: 72px;
+      height: auto;
+    }
     .badge {
       display: block;
       width: 130px;
@@ -641,18 +668,13 @@
     <p class="link-note">My GIS Videos on YouTube:<br />Help with tricky topics and the online master&rsquo;s</p>
     <!-- BADGES: ADD ONE .badge PER BADGE, STACKED -->
     <div class="badges">
-      <svg class="badge" viewBox="0 0 200 200" role="img" aria-label="Number 1 new release in remote sensing, 12/23/26">
-        <polygon points="100.0,3.0 107.9,9.3 116.8,4.5 123.6,12.1 133.2,8.8 138.5,17.5 148.5,16.0 152.2,25.5 162.4,25.7 164.3,35.7 174.3,37.6 174.5,47.8 184.0,51.5 182.5,61.5 191.2,66.8 187.9,76.4 195.5,83.2 190.7,92.1 197.0,100.0 190.7,107.9 195.5,116.8 187.9,123.6 191.2,133.2 182.5,138.5 184.0,148.5 174.5,152.2 174.3,162.4 164.3,164.3 162.4,174.3 152.2,174.5 148.5,184.0 138.5,182.5 133.2,191.2 123.6,187.9 116.8,195.5 107.9,190.7 100.0,197.0 92.1,190.7 83.2,195.5 76.4,187.9 66.8,191.2 61.5,182.5 51.5,184.0 47.8,174.5 37.6,174.3 35.7,164.3 25.7,162.4 25.5,152.2 16.0,148.5 17.5,138.5 8.8,133.2 12.1,123.6 4.5,116.8 9.3,107.9 3.0,100.0 9.3,92.1 4.5,83.2 12.1,76.4 8.8,66.8 17.5,61.5 16.0,51.5 25.5,47.8 25.7,37.6 35.7,35.7 37.6,25.7 47.8,25.5 51.5,16.0 61.5,17.5 66.8,8.8 76.4,12.1 83.2,4.5 92.1,9.3" fill="#eaaa00" />
-        <circle cx="100" cy="100" r="82" fill="#002855" />
-        <circle cx="100" cy="100" r="75" fill="none" stroke="#eaaa00" stroke-width="2" />
-        <g fill="#ffffff" text-anchor="middle" font-weight="800">
-          <text x="100" y="52" font-size="17" fill="#eaaa00">&#9733; &#9733; &#9733;</text>
-          <text x="100" y="92" font-size="44" fill="#ffd200">#1</text>
-          <text x="100" y="115" font-size="18">NEW RELEASE</text>
-          <text x="100" y="136" font-size="12.5">IN REMOTE SENSING</text>
-          <text x="100" y="157" font-size="15" fill="#eaaa00">12/23/26</text>
-        </g>
-      </svg>
+      <div class="hot-release">
+        <img src="images/amazon_hot_new_releases.png" width="786" height="124" alt="Amazon Hot New Releases. Our best-selling new and future releases. Updated frequently." />
+        <p>
+          <svg viewBox="0 0 40 26" role="img" aria-label="#1"><path d="M0 0H40L29 26H0Z" fill="#c45500" /><text x="16.5" y="18.5" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="15.5" fill="#fff">#1</text></svg>
+          <span>New Release in Remote Sensing<br />12/23/26</span>
+        </p>
+      </div>
       <a class="badge" href="https://universityhq.org/degrees/online-masters-geographic-information-systems-programs/" target="_blank" rel="noopener" title="University HQ: Best Online Masters in GIS, 2026">
         <svg viewBox="0 0 200 200" width="100%" style="display:block" role="img" aria-label="West Virginia University, ranked number 10, Top 25 Online Masters in GIS 2026, University HQ">
           <circle cx="100" cy="100" r="97" fill="#fff" stroke="#002855" stroke-width="5"/>
