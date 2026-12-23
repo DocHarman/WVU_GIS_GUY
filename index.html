@@ -345,39 +345,50 @@
       overflow: hidden;
     }
     .hot-release {
+      display: block;
       width: 100%;
+      padding-bottom: 0.6rem;
       background-color: #00678c;
       color: #ffffff;
       text-align: center;
+      text-decoration: none;
     }
-    .hot-release img {
+    .hot-banner {
       display: block;
       width: 100%;
       height: auto;
     }
-    .hot-note {
-      padding: 0 0.75rem;
-      font-size: 0.75rem;
-      line-height: 1.3;
+    .hot-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3cqw;
+      padding: 0.3rem 0 0.4rem;
+      font-size: 6cqw;
+      font-weight: 600;
+      line-height: 1.25;
+      text-align: left;
     }
-    .hot-book {
-      padding: 0.9rem 0 1rem;
-    }
-    .hot-book a {
-      display: block;
-      width: 72%;
-      margin: 0 auto 0.6rem;
-    }
-    .hot-book svg {
-      display: block;
-      width: 36%;
+    .hot-row svg {
+      flex: none;
+      width: 17cqw;
       height: auto;
     }
-    .hot-book p {
-      padding: 0 0.5rem;
-      font-size: 1rem;
-      font-weight: 600;
-      line-height: 1.35;
+    .hot-row img {
+      flex: none;
+      width: 17cqw;
+      height: auto;
+    }
+    .hot-row small {
+      display: block;
+      font-size: 0.8em;
+      font-weight: 400;
+    }
+    .hot-title {
+      display: block;
+      font-size: 6.6cqw;
+      font-weight: 700;
+      line-height: 1.2;
     }
     .badge {
       display: block;
@@ -666,17 +677,15 @@
     </section>
     <!-- BADGES: ADD ONE .badge PER BADGE, STACKED -->
     <div class="panel badges">
-      <div class="hot-release">
-        <img src="images/amazon_hot_new_releases.png?v=2" width="786" height="82" alt="Amazon Hot New Releases" />
-        <p class="hot-note">Our best-selling new and future releases. Updated frequently.</p>
-        <div class="hot-book">
-          <a href="https://www.amazon.com/dp/B0HTKCYNMF" target="_blank" rel="noopener">
-            <svg viewBox="0 0 40 26" role="img" aria-label="#1"><path d="M0 0H40L29 26H0Z" fill="#c45500" /><text x="16.5" y="18.5" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="15.5" fill="#fff">#1</text></svg>
-            <img src="images/geoai_new_release.jpg" width="475" height="693" alt="Cover of GeoAI in QGIS" />
-          </a>
-          <p>New Release in Remote Sensing<br />12/23/26</p>
-        </div>
-      </div>
+      <a class="hot-release" href="https://www.amazon.com/dp/B0HTKCYNMF" target="_blank" rel="noopener">
+        <img class="hot-banner" src="images/amazon_hot_new_releases.png?v=3" width="786" height="124" alt="Amazon Hot New Releases. Our best-selling new and future releases. Updated frequently." />
+        <span class="hot-row">
+          <svg viewBox="0 0 40 26" role="img" aria-label="#1"><path d="M0 0H40L29 26H0Z" fill="#c45500" /><text x="16.5" y="18.5" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="15.5" fill="#fff">#1</text></svg>
+          <img src="images/geoai_new_release.jpg" width="475" height="693" alt="" />
+          <span>New Release in<br />Remote Sensing<small>12/23/26</small></span>
+        </span>
+        <span class="hot-title">GeoAI in QGIS</span>
+      </a>
       <a class="badge" href="https://universityhq.org/degrees/online-masters-geographic-information-systems-programs/" target="_blank" rel="noopener" title="University HQ: Best Online Masters in GIS, 2026">
         <svg viewBox="0 0 200 200" width="100%" style="display:block" role="img" aria-label="West Virginia University, ranked number 10, Top 25 Online Masters in GIS 2026, University HQ">
           <circle cx="100" cy="100" r="97" fill="#fff" stroke="#002855" stroke-width="5"/>
