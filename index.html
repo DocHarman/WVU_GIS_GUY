@@ -289,34 +289,18 @@
     .about[open] summary {
       margin-bottom: 0.75rem;
     }
-    .floaters {
+    .badges {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-evenly;
-      gap: 2.5rem 2rem;
-      padding: 3rem 1.5rem;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.25rem 0;
     }
-    .floater {
-      width: clamp(130px, 11.5vw, 190px);
+    .badge {
+      display: block;
+      width: 130px;
+      max-width: calc(50% - 0.5rem);
       height: auto;
-      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.7));
-      animation: drift 9s ease-in-out infinite;
-    }
-    .floater:nth-child(even) {
-      animation-duration: 12s;
-      animation-direction: reverse;
-    }
-    .floater:nth-child(3n) {
-      animation-duration: 10.5s;
-    }
-    @keyframes drift {
-      0%, 100% { transform: translate(0, 0) rotate(-4deg); }
-      25% { transform: translate(14px, -12px) rotate(0deg); }
-      50% { transform: translate(4px, 14px) rotate(4deg); }
-      75% { transform: translate(-14px, 2px) rotate(0deg); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .floater { animation: none; }
     }
     .link-button {
       display: block;
@@ -564,32 +548,6 @@
       </details>
     </section>
     </div>
-    <!-- FLOATING BADGES: ADD ONE .floater PER BADGE -->
-    <div class="floaters">
-      <svg class="floater" viewBox="0 0 200 200" role="img" aria-label="GeoAI in QGIS: #1 new selling book in remote sensing, 11/23/26">
-        <polygon points="100.0,3.0 113.1,17.0 130.0,7.7 138.1,25.2 157.0,21.5 159.4,40.6 178.5,43.0 174.8,61.9 192.3,70.0 183.0,86.9 197.0,100.0 183.0,113.1 192.3,130.0 174.8,138.1 178.5,157.0 159.4,159.4 157.0,178.5 138.1,174.8 130.0,192.3 113.1,183.0 100.0,197.0 86.9,183.0 70.0,192.3 61.9,174.8 43.0,178.5 40.6,159.4 21.5,157.0 25.2,138.1 7.7,130.0 17.0,113.1 3.0,100.0 17.0,86.9 7.7,70.0 25.2,61.9 21.5,43.0 40.6,40.6 43.0,21.5 61.9,25.2 70.0,7.7 86.9,17.0" fill="#d00000" stroke="#ffd200" stroke-width="4" stroke-linejoin="round" />
-        <g fill="#ffffff" text-anchor="middle" font-weight="800">
-          <text x="100" y="62" font-size="42" fill="#ffd200">#1</text>
-          <text x="100" y="83" font-size="18">NEW SELLING</text>
-          <text x="100" y="102" font-size="18">BOOK IN REMOTE</text>
-          <text x="100" y="121" font-size="18">SENSING</text>
-          <text x="100" y="142" font-size="14" fill="#ffd200">GEOAI IN QGIS</text>
-          <text x="100" y="162" font-size="15">11/23/26</text>
-        </g>
-      </svg>
-      <svg class="floater" viewBox="0 0 200 200" role="img" aria-label="Dr. Michael B. Harman: Top 10 author in remote sensing">
-        <polygon points="100.0,3.0 107.9,9.3 116.8,4.5 123.6,12.1 133.2,8.8 138.5,17.5 148.5,16.0 152.2,25.5 162.4,25.7 164.3,35.7 174.3,37.6 174.5,47.8 184.0,51.5 182.5,61.5 191.2,66.8 187.9,76.4 195.5,83.2 190.7,92.1 197.0,100.0 190.7,107.9 195.5,116.8 187.9,123.6 191.2,133.2 182.5,138.5 184.0,148.5 174.5,152.2 174.3,162.4 164.3,164.3 162.4,174.3 152.2,174.5 148.5,184.0 138.5,182.5 133.2,191.2 123.6,187.9 116.8,195.5 107.9,190.7 100.0,197.0 92.1,190.7 83.2,195.5 76.4,187.9 66.8,191.2 61.5,182.5 51.5,184.0 47.8,174.5 37.6,174.3 35.7,164.3 25.7,162.4 25.5,152.2 16.0,148.5 17.5,138.5 8.8,133.2 12.1,123.6 4.5,116.8 9.3,107.9 3.0,100.0 9.3,92.1 4.5,83.2 12.1,76.4 8.8,66.8 17.5,61.5 16.0,51.5 25.5,47.8 25.7,37.6 35.7,35.7 37.6,25.7 47.8,25.5 51.5,16.0 61.5,17.5 66.8,8.8 76.4,12.1 83.2,4.5 92.1,9.3" fill="#eaaa00" />
-        <circle cx="100" cy="100" r="82" fill="#002855" />
-        <circle cx="100" cy="100" r="75" fill="none" stroke="#eaaa00" stroke-width="2" />
-        <g fill="#ffffff" text-anchor="middle" font-weight="800">
-          <text x="100" y="52" font-size="17" fill="#eaaa00">&#9733; &#9733; &#9733;</text>
-          <text x="100" y="91" font-size="38" fill="#ffd200">TOP 10</text>
-          <text x="100" y="116" font-size="23">AUTHOR</text>
-          <text x="100" y="136" font-size="12.5">IN REMOTE SENSING</text>
-          <text x="100" y="156" font-size="13" fill="#eaaa00">DR. HARMAN</text>
-        </g>
-      </svg>
-    </div>
   </main>
 
   <!-- RIGHT 25% COLUMN: SECONDARY SIDEBAR -->
@@ -621,6 +579,42 @@
     <p class="link-note">Great free geospatial courses and resources:<br />Courtesy of Dr. Aaron Maxwell</p>
     <a class="link-banner video" href="https://www.youtube.com/playlist?list=PLNK-VOnd8CRKBWatf3QUFRc1x_JwzcMhY" target="_blank" rel="noopener"><img src="images/youtube_banner.jpg" alt="Dr. Harman's GIS videos on YouTube" /></a>
     <p class="link-note">My GIS Videos on YouTube:<br />Help with tricky topics and the online master&rsquo;s</p>
+    <!-- BADGES: ADD ONE .badge PER BADGE, TWO PER ROW -->
+    <div class="badges">
+      <svg class="badge" viewBox="0 0 200 200" role="img" aria-label="GeoAI in QGIS: #1 new selling book in remote sensing, 11/23/26">
+        <polygon points="100.0,3.0 113.1,17.0 130.0,7.7 138.1,25.2 157.0,21.5 159.4,40.6 178.5,43.0 174.8,61.9 192.3,70.0 183.0,86.9 197.0,100.0 183.0,113.1 192.3,130.0 174.8,138.1 178.5,157.0 159.4,159.4 157.0,178.5 138.1,174.8 130.0,192.3 113.1,183.0 100.0,197.0 86.9,183.0 70.0,192.3 61.9,174.8 43.0,178.5 40.6,159.4 21.5,157.0 25.2,138.1 7.7,130.0 17.0,113.1 3.0,100.0 17.0,86.9 7.7,70.0 25.2,61.9 21.5,43.0 40.6,40.6 43.0,21.5 61.9,25.2 70.0,7.7 86.9,17.0" fill="#d00000" stroke="#ffd200" stroke-width="4" stroke-linejoin="round" />
+        <g fill="#ffffff" text-anchor="middle" font-weight="800">
+          <text x="100" y="62" font-size="42" fill="#ffd200">#1</text>
+          <text x="100" y="83" font-size="18">NEW SELLING</text>
+          <text x="100" y="102" font-size="18">BOOK IN REMOTE</text>
+          <text x="100" y="121" font-size="18">SENSING</text>
+          <text x="100" y="142" font-size="14" fill="#ffd200">GEOAI IN QGIS</text>
+          <text x="100" y="162" font-size="15">11/23/26</text>
+        </g>
+      </svg>
+      <svg class="badge" viewBox="0 0 200 200" role="img" aria-label="Dr. Michael B. Harman: Top 10 author in remote sensing">
+        <polygon points="100.0,3.0 107.9,9.3 116.8,4.5 123.6,12.1 133.2,8.8 138.5,17.5 148.5,16.0 152.2,25.5 162.4,25.7 164.3,35.7 174.3,37.6 174.5,47.8 184.0,51.5 182.5,61.5 191.2,66.8 187.9,76.4 195.5,83.2 190.7,92.1 197.0,100.0 190.7,107.9 195.5,116.8 187.9,123.6 191.2,133.2 182.5,138.5 184.0,148.5 174.5,152.2 174.3,162.4 164.3,164.3 162.4,174.3 152.2,174.5 148.5,184.0 138.5,182.5 133.2,191.2 123.6,187.9 116.8,195.5 107.9,190.7 100.0,197.0 92.1,190.7 83.2,195.5 76.4,187.9 66.8,191.2 61.5,182.5 51.5,184.0 47.8,174.5 37.6,174.3 35.7,164.3 25.7,162.4 25.5,152.2 16.0,148.5 17.5,138.5 8.8,133.2 12.1,123.6 4.5,116.8 9.3,107.9 3.0,100.0 9.3,92.1 4.5,83.2 12.1,76.4 8.8,66.8 17.5,61.5 16.0,51.5 25.5,47.8 25.7,37.6 35.7,35.7 37.6,25.7 47.8,25.5 51.5,16.0 61.5,17.5 66.8,8.8 76.4,12.1 83.2,4.5 92.1,9.3" fill="#eaaa00" />
+        <circle cx="100" cy="100" r="82" fill="#002855" />
+        <circle cx="100" cy="100" r="75" fill="none" stroke="#eaaa00" stroke-width="2" />
+        <g fill="#ffffff" text-anchor="middle" font-weight="800">
+          <text x="100" y="52" font-size="17" fill="#eaaa00">&#9733; &#9733; &#9733;</text>
+          <text x="100" y="91" font-size="38" fill="#ffd200">TOP 10</text>
+          <text x="100" y="116" font-size="23">AUTHOR</text>
+          <text x="100" y="136" font-size="12.5">IN REMOTE SENSING</text>
+          <text x="100" y="156" font-size="13" fill="#eaaa00">DR. HARMAN</text>
+        </g>
+      </svg>
+      <a class="badge" href="https://universityhq.org/degrees/online-masters-geographic-information-systems-programs/" target="_blank" rel="noopener" title="University HQ: Best Online Masters in GIS, 2026">
+        <svg viewBox="0 0 200 200" width="100%" style="display:block" role="img" aria-label="West Virginia University, ranked number 10, Top 25 Online Masters in GIS 2026, University HQ">
+          <circle cx="100" cy="100" r="97" fill="#fff" stroke="#002855" stroke-width="5"/>
+          <circle cx="100" cy="100" r="91" fill="none" stroke="#eaaa00" stroke-width="2"/>
+          <text x="100" y="48" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="36" fill="#002855">#10</text>
+          <image href="https://seal.universityhq.org/2026/online-masters-geographic-information-systems.png" x="28" y="35" width="144" height="144"/>
+          <text x="100" y="173" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="11.5" fill="#002855">WEST VIRGINIA</text>
+          <text x="100" y="185" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="10" fill="#002855">UNIVERSITY</text>
+        </svg>
+      </a>
+    </div>
     <a class="link-button wvu" href="https://online.wvu.edu/news-and-stories/everything-is-connected-exploring-online-ms-gis-spatial-analysis-program/" target="_blank" rel="noopener">Everything is Connected: Exploring the Online M.S. in GIS and Spatial Analysis Program</a>
 
     <div class="right-section">
