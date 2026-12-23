@@ -319,33 +319,54 @@
     .coming-soon p:last-child {
       margin-bottom: 0;
     }
-    .badges {
+    .link-note + .right-section {
+      margin-top: 1.5rem;
+    }
+    .center-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .center-row .coming-soon {
+      flex: 1;
+      min-width: 0;
+      margin-top: 0;
+    }
+    .col-center .badges {
       container-type: inline-size;
       display: flex;
+      flex: none;
       flex-direction: column;
       align-items: center;
       gap: 1rem;
-      margin: 1.25rem 0;
+      width: clamp(180px, 30%, 241px);
+      padding: 0 0 1.25rem;
+      overflow: hidden;
     }
     .hot-release {
-      width: calc(100% + 2.5rem);
-      margin: 0 -1.25rem;
+      width: 100%;
       background-color: #00678c;
+      color: #ffffff;
+      text-align: center;
     }
     .hot-release img {
       display: block;
       width: 100%;
       height: auto;
     }
+    .hot-note {
+      padding: 0 0.75rem;
+      font-size: 0.75rem;
+      line-height: 1.3;
+    }
     .hot-book {
-      display: flex;
-      align-items: center;
-      gap: 5cqw;
-      padding: 0.6rem 1.25rem 1.25rem;
+      padding: 0.9rem 0 1rem;
     }
     .hot-book a {
-      flex: none;
-      width: 52%;
+      display: block;
+      width: 72%;
+      margin: 0 auto 0.6rem;
     }
     .hot-book svg {
       display: block;
@@ -353,19 +374,14 @@
       height: auto;
     }
     .hot-book p {
-      font-size: clamp(0.85rem, 6.6cqw, 1.5rem);
+      padding: 0 0.5rem;
+      font-size: 1rem;
       font-weight: 600;
       line-height: 1.35;
-      color: #ffffff;
     }
     .badge {
       display: block;
-      width: 130px;
-      max-width: calc(50% - 0.5rem);
-      height: auto;
-    }
-    a.badge {
-      width: 53%;
+      width: 72%;
       max-width: 173px;
     }
     .badge-row {
@@ -376,13 +392,13 @@
       width: 100%;
     }
     .badge-row img {
-      width: 53%;
+      width: 72%;
       max-width: 173px;
       height: auto;
       border-radius: 8px;
     }
     .badge-row span {
-      font-size: clamp(0.75rem, 4.8cqw, 0.95rem);
+      font-size: clamp(0.75rem, 6.6cqw, 0.95rem);
       font-weight: 400;
       line-height: 1.2;
       white-space: nowrap;
@@ -471,6 +487,14 @@
     @media (max-width: 900px) {
       .col-center {
         padding: 0 1rem;
+      }
+      .center-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .col-center .badges {
+        width: 241px;
+        margin: 0 auto;
       }
     }
   </style>
@@ -634,46 +658,17 @@
       </details>
     </section>
     </div>
+    <div class="center-row">
     <section class="panel coming-soon" aria-label="Coming soon: MountAIn">
       <h2>COMING SOON</h2>
       <img class="mountain-banner" src="images/mountain_banner.png" width="805" height="79" alt="MountAIn" />
       <p>MountAIn is an AI-based interface for running certain spatial analysis tools from the SAGA GIS command line. A beta version is coming soon, and we&rsquo;ll be asking people to give it a test run.</p>
     </section>
-  </main>
-
-  <!-- RIGHT 25% COLUMN: SECONDARY SIDEBAR -->
-  <aside class="col-right">
-    <div class="slideshow" id="slideshow">
-      <img class="show" src="cartoons/stubborn_with_ai.jpg?v=2" alt="Cartoon of Dr. Harman face down on a keyboard beside a screen reading QGIS" />
-      <img src="cartoons/wvu_santa_hat.jpg?v=2" alt="Cartoon of Dr. Harman in a West Virginia Santa hat with almonds and a banana" />
-      <img src="cartoons/napoleon_with_laptop.jpg?v=2" alt="Cartoon of Dr. Harman as Napoleon on a rearing horse, holding a laptop" />
-      <img src="cartoons/crossing_the_delaware.jpg?v=2" alt="Dr. Harman as Washington crossing the Delaware with a GIS book" />
-      <img src="cartoons/in_the_gis_business.jpg?v=2" alt="Cartoon of Dr. Harman singing into a microphone: In the GIS business, I feel good!" />
-      <img src="cartoons/geospatial_strategist.jpg?v=2" alt="Dr. Harman as a boxed action figure labeled Geospatial Strategist" />
-      <img src="cartoons/geospatial_wizardry.jpg?v=2" alt="Badge: International Union of Geospatial Wizardry, West Virginia Chapter" />
-      <img src="cartoons/wide_eyed_selfie.jpg?v=2" alt="Cartoon of a wide-eyed Dr. Harman in his office" />
-      <img src="cartoons/office_wvu_flag.jpg?v=2" alt="Dr. Harman in his office with a WVU flag and an old world map" />
-      <img src="cartoons/wv_pie.jpg?v=2" alt="Pie with the WVU logo cut into the crust" />
-      <img src="cartoons/wv_stone_art.jpg?v=2" alt="WVU logo made of blue and gold stones in a barn wood frame" />
-      <img src="cartoons/office_portrait.jpg?v=2" alt="Dr. Harman in his office with a West Virginia flag" />
-      <img src="cartoons/wvu_banner.jpg?v=2" alt="WVU banner: Nationally Ranked #9, Online Masters in GIS and Spatial Analysis" />
-      <img src="cartoons/penco_sticker.jpg?v=2" alt="Penco sticker from Upper Tract, West Virginia, on a muddy window" />
-      <img src="cartoons/wvu_nationally_ranked.jpg?v=2" alt="Dr. Harman and a colleague beside a WVU banner reading Nationally Ranked #9, Online Masters in GIS and Spatial Analysis" />
-      <img src="cartoons/happy_gis_day.jpg?v=2" alt="Happy GIS Day! Online M.S. in GIS and Spatial Analysis, WVU: Where every day is GIS Day" />
-    </div>
-
-    <div class="panel">
-
-    <a class="link-button" href="https://www.linkedin.com/in/michaelharmanwvugis" target="_blank" rel="noopener">Follow me on LinkedIn</a>
-    <a class="link-button wvu" href="https://online.wvu.edu/programs/masters-degrees/geographic-information-systems-and-spatial-analysis-ms/" target="_blank" rel="noopener">WVU Online Master&rsquo;s in GIS and Spatial Analysis</a>
-    <a class="link-banner" href="https://www.wvview.org/" target="_blank" rel="noopener"><img src="images/wv_view_banner.jpg?v=2" alt="West Virginia View" /></a>
-    <p class="link-note">Great free geospatial courses and resources:<br />Courtesy of Dr. Aaron Maxwell</p>
-    <a class="link-banner video" href="https://www.youtube.com/playlist?list=PLNK-VOnd8CRKBWatf3QUFRc1x_JwzcMhY" target="_blank" rel="noopener"><img src="images/youtube_banner.jpg" alt="Dr. Harman's GIS videos on YouTube" /></a>
-    <p class="link-note">My GIS Videos on YouTube:<br />Help with tricky topics and the online master&rsquo;s</p>
     <!-- BADGES: ADD ONE .badge PER BADGE, STACKED -->
-    <div class="badges">
+    <div class="panel badges">
       <div class="hot-release">
-        <img src="images/amazon_hot_new_releases.png" width="786" height="124" alt="Amazon Hot New Releases. Our best-selling new and future releases. Updated frequently." />
+        <img src="images/amazon_hot_new_releases.png?v=2" width="786" height="82" alt="Amazon Hot New Releases" />
+        <p class="hot-note">Our best-selling new and future releases. Updated frequently.</p>
         <div class="hot-book">
           <a href="https://www.amazon.com/dp/B0HTKCYNMF" target="_blank" rel="noopener">
             <svg viewBox="0 0 40 26" role="img" aria-label="#1"><path d="M0 0H40L29 26H0Z" fill="#c45500" /><text x="16.5" y="18.5" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="15.5" fill="#fff">#1</text></svg>
@@ -712,6 +707,38 @@
         <span>Ranked #18, March 2025</span>
       </div>
     </div>
+    </div>
+  </main>
+
+  <!-- RIGHT 25% COLUMN: SECONDARY SIDEBAR -->
+  <aside class="col-right">
+    <div class="slideshow" id="slideshow">
+      <img class="show" src="cartoons/stubborn_with_ai.jpg?v=2" alt="Cartoon of Dr. Harman face down on a keyboard beside a screen reading QGIS" />
+      <img src="cartoons/wvu_santa_hat.jpg?v=2" alt="Cartoon of Dr. Harman in a West Virginia Santa hat with almonds and a banana" />
+      <img src="cartoons/napoleon_with_laptop.jpg?v=2" alt="Cartoon of Dr. Harman as Napoleon on a rearing horse, holding a laptop" />
+      <img src="cartoons/crossing_the_delaware.jpg?v=2" alt="Dr. Harman as Washington crossing the Delaware with a GIS book" />
+      <img src="cartoons/in_the_gis_business.jpg?v=2" alt="Cartoon of Dr. Harman singing into a microphone: In the GIS business, I feel good!" />
+      <img src="cartoons/geospatial_strategist.jpg?v=2" alt="Dr. Harman as a boxed action figure labeled Geospatial Strategist" />
+      <img src="cartoons/geospatial_wizardry.jpg?v=2" alt="Badge: International Union of Geospatial Wizardry, West Virginia Chapter" />
+      <img src="cartoons/wide_eyed_selfie.jpg?v=2" alt="Cartoon of a wide-eyed Dr. Harman in his office" />
+      <img src="cartoons/office_wvu_flag.jpg?v=2" alt="Dr. Harman in his office with a WVU flag and an old world map" />
+      <img src="cartoons/wv_pie.jpg?v=2" alt="Pie with the WVU logo cut into the crust" />
+      <img src="cartoons/wv_stone_art.jpg?v=2" alt="WVU logo made of blue and gold stones in a barn wood frame" />
+      <img src="cartoons/office_portrait.jpg?v=2" alt="Dr. Harman in his office with a West Virginia flag" />
+      <img src="cartoons/wvu_banner.jpg?v=2" alt="WVU banner: Nationally Ranked #9, Online Masters in GIS and Spatial Analysis" />
+      <img src="cartoons/penco_sticker.jpg?v=2" alt="Penco sticker from Upper Tract, West Virginia, on a muddy window" />
+      <img src="cartoons/wvu_nationally_ranked.jpg?v=2" alt="Dr. Harman and a colleague beside a WVU banner reading Nationally Ranked #9, Online Masters in GIS and Spatial Analysis" />
+      <img src="cartoons/happy_gis_day.jpg?v=2" alt="Happy GIS Day! Online M.S. in GIS and Spatial Analysis, WVU: Where every day is GIS Day" />
+    </div>
+
+    <div class="panel">
+
+    <a class="link-button" href="https://www.linkedin.com/in/michaelharmanwvugis" target="_blank" rel="noopener">Follow me on LinkedIn</a>
+    <a class="link-button wvu" href="https://online.wvu.edu/programs/masters-degrees/geographic-information-systems-and-spatial-analysis-ms/" target="_blank" rel="noopener">WVU Online Master&rsquo;s in GIS and Spatial Analysis</a>
+    <a class="link-banner" href="https://www.wvview.org/" target="_blank" rel="noopener"><img src="images/wv_view_banner.jpg?v=2" alt="West Virginia View" /></a>
+    <p class="link-note">Great free geospatial courses and resources:<br />Courtesy of Dr. Aaron Maxwell</p>
+    <a class="link-banner video" href="https://www.youtube.com/playlist?list=PLNK-VOnd8CRKBWatf3QUFRc1x_JwzcMhY" target="_blank" rel="noopener"><img src="images/youtube_banner.jpg" alt="Dr. Harman's GIS videos on YouTube" /></a>
+    <p class="link-note">My GIS Videos on YouTube:<br />Help with tricky topics and the online master&rsquo;s</p>
 
     <div class="right-section">
       <h2>AUTHOR &amp; ACADEMIC LINKS</h2>
