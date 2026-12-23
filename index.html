@@ -12,19 +12,18 @@
     }
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #ffffff;
-      color: #111827;
+      background-color: #01040a;
+      color: #ffffff;
       display: flex;
       min-height: 100vh;
     }
 
     /* LEFT COLUMN: STRICT 25% WIDTH */
     .col-left {
-      width: 25vw;
-      min-width: 240px;
+      width: 25%;
       padding: 1.5rem 0;
-      border-right: 1px solid #d1d5db;
-      background-color: #f9fafb;
+      border-right: 1px solid rgba(255, 255, 255, 0.4);
+      background-color: #01040a;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -37,12 +36,12 @@
 
     /* GIANT "BOOKS" HEADER SPANNING 85% OF LEFT COLUMN */
     .books-main-title {
-      font-size: 6.4vw;
+      font-size: 5.7vw;
       font-weight: 800;
       text-transform: uppercase;
       line-height: 0.95;
       letter-spacing: -0.02em;
-      color: #111827;
+      color: #ffffff;
       text-align: center;
       margin-bottom: 0.75rem;
     }
@@ -53,7 +52,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: #1f2937;
+      color: #ffffff;
       text-align: center;
       margin-bottom: 0.9rem;
     }
@@ -61,7 +60,7 @@
     /* HORIZONTAL DIVIDER LINES */
     .section-divider {
       border: 0;
-      border-top: 1px solid #9ca3af;
+      border-top: 1px solid rgba(255, 255, 255, 0.4);
       margin: 1.4rem 0;
       width: 100%;
     }
@@ -69,7 +68,7 @@
     /* UNIFORM 2-BOOKS-WIDE GRID */
     .book-grid-2 {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.85rem;
     }
     .book-card {
@@ -84,12 +83,11 @@
     }
     .book-card img {
       width: 100%;
-      aspect-ratio: 2 / 3;
-      object-fit: cover;
-      border: 1px solid #9ca3af;
+      height: auto;
+      border: 1px solid rgba(255, 255, 255, 0.4);
       border-radius: 2px;
       display: block;
-      background-color: #e5e7eb;
+      background-color: #0b1220;
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
     .book-card:hover img {
@@ -102,14 +100,19 @@
       font-weight: 700;
       text-transform: uppercase;
       line-height: 1.25;
-      color: #111827;
+      color: #ffffff;
     }
     .book-sub {
       font-size: 0.62rem;
       font-weight: 600;
       text-transform: uppercase;
-      color: #4b5563;
+      color: #ffffff;
       margin-top: 0.15rem;
+    }
+    .book-price {
+      margin-top: 0.2rem;
+      font-size: 0.68rem;
+      color: #ffffff;
     }
     .book-action {
       display: inline-block;
@@ -117,11 +120,11 @@
       font-size: 0.66rem;
       font-weight: 700;
       text-transform: uppercase;
-      color: #059669;
+      color: #ffffff;
       text-decoration: underline;
     }
     .book-action.amazon {
-      color: #1d4ed8;
+      color: #ffffff;
     }
     .book-action:hover {
       opacity: 0.8;
@@ -129,13 +132,34 @@
 
     /* CENTER COLUMN: 50% WIDTH */
     .col-center {
-      width: 50vw;
+      width: 50%;
       padding: 2.25rem 2.5rem;
+      position: relative;
+    }
+    /* GLOBE BACKGROUND: STAYS IN VIEW WHILE THE BOOKS SCROLL */
+    .globe {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .globe div {
+      position: sticky;
+      top: 0;
+      height: min(100vh, calc(20rem + 42vw));
+      max-height: 100%;
+      background: url("images/globe_background.jpg") center bottom / 125% auto no-repeat;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+      mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+    }
+    .col-center header, .center-section {
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 0 6px #01040a, 0 0 12px #01040a;
     }
     .col-center header {
       margin-bottom: 1.75rem;
       padding-bottom: 1rem;
-      border-bottom: 1px solid #d1d5db;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.4);
     }
     .col-center h1 {
       font-size: 2rem;
@@ -149,7 +173,7 @@
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: #4b5563;
+      color: #ffffff;
     }
     .center-section {
       margin-bottom: 2rem;
@@ -159,35 +183,22 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: #111827;
+      color: #ffffff;
       margin-bottom: 0.75rem;
     }
     .center-section p {
       font-size: 0.95rem;
       line-height: 1.65;
-      color: #374151;
+      color: #ffffff;
       margin-bottom: 0.9rem;
-    }
-    .showcase-frame {
-      border: 1px dashed #9ca3af;
-      background-color: #f9fafb;
-      border-radius: 4px;
-      padding: 3rem 1.5rem;
-      text-align: center;
-      color: #6b7280;
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
     }
 
     /* RIGHT COLUMN: STRICT 25% WIDTH */
     .col-right {
-      width: 25vw;
-      min-width: 230px;
+      width: 25%;
       padding: 1.5rem 1.25rem;
-      border-left: 1px solid #d1d5db;
-      background-color: #f9fafb;
+      border-left: 1px solid rgba(255, 255, 255, 0.4);
+      background-color: #01040a;
     }
     .right-section {
       margin-bottom: 1.75rem;
@@ -197,15 +208,15 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: #111827;
+      color: #ffffff;
       margin-bottom: 0.75rem;
       padding-bottom: 0.35rem;
-      border-bottom: 1px solid #9ca3af;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.4);
     }
     .right-section p {
       font-size: 0.8rem;
       line-height: 1.5;
-      color: #374151;
+      color: #ffffff;
       margin-bottom: 0.65rem;
     }
     .right-list {
@@ -216,13 +227,13 @@
       font-size: 0.78rem;
     }
     .right-list a {
-      color: #1d4ed8;
+      color: #ffffff;
       font-weight: 700;
       text-transform: uppercase;
       text-decoration: underline;
     }
     .right-list a:hover {
-      color: #1e40af;
+      color: #ffffff;
     }
 
     /* RESPONSIVE STACKING FOR SMALLER SCREENS */
@@ -233,7 +244,13 @@
       .col-left, .col-center, .col-right {
         width: 100%;
         border: none;
-        border-bottom: 1px solid #d1d5db;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+      }
+      .col-center {
+        padding-bottom: 75vw;
+      }
+      .globe div {
+        height: 100%;
       }
       .books-main-title {
         font-size: 2.5rem;
@@ -249,110 +266,128 @@
 
       <div class="books-main-title">BOOKS</div>
 
-      <!-- TIER 1: FREE RESOURCES (PDF DOWNLOADS) -->
-      <div class="left-subheading">FREE RESOURCES</div>
+      <div class="left-subheading">OPEN SOURCE TEXTBOOKS</div>
       <div class="book-grid-2">
 
-        <!-- Free Book 1 -->
         <div class="book-card">
-          <a href="application_of_theory_student.pdf" download class="book-cover-link">
-            <img src="application_of_theory_student.jpg" alt="APPLICATION OF THEORY: LEARNING GEOGRAPHIC INFORMATION SYSTEMS (STUDENT EDITION)" />
-            <div class="book-title">APPLICATION OF THEORY: LEARNING GIS</div>
-            <div class="book-sub">STUDENT EDITION</div>
+          <a href="pdfs/application_of_theory_student_edition.pdf" download class="book-cover-link">
+            <img src="covers/application_of_theory_student.jpg" alt="Cover of Application of Theory: Learning Geographic Information Systems" />
+            <div class="book-title">Application of Theory: Learning Geographic Information Systems</div>
+            <div class="book-sub">Student Edition</div>
           </a>
-          <a href="application_of_theory_student.pdf" download class="book-action">DOWNLOAD PDF</a>
+          <a href="pdfs/application_of_theory_student_edition.pdf" download class="book-action">DOWNLOAD FREE PDF</a>
         </div>
 
-        <!-- Free Book 2 -->
         <div class="book-card">
-          <a href="open_source_gis.pdf" download class="book-cover-link">
-            <img src="open_source_gis.jpg" alt="OPEN SOURCE GEOGRAPHIC INFORMATION SCIENCE: AN INTRODUCTION WITH QGIS" />
-            <div class="book-title">OPEN SOURCE GISCIENCE: INTRO WITH QGIS</div>
-            <div class="book-sub">FREE TEXTBOOK</div>
+          <a href="pdfs/open_source_giscience_with_qgis.pdf" download class="book-cover-link">
+            <img src="covers/open_source_gis.jpg" alt="Cover of Open Source Geographic Information Science" />
+            <div class="book-title">Open Source Geographic Information Science</div>
+            <div class="book-sub">An Introduction with QGIS</div>
           </a>
-          <a href="open_source_gis.pdf" download class="book-action">DOWNLOAD PDF</a>
+          <a href="pdfs/open_source_giscience_with_qgis.pdf" download class="book-action">DOWNLOAD FREE PDF</a>
+        </div>
+
+        <div class="book-card">
+          <a href="pdfs/gis_essentials_cartography.pdf" download class="book-cover-link">
+            <img src="covers/gis_essentials_cartography.jpg" alt="Cover of GIS Essentials: Cartography" />
+            <div class="book-title">GIS Essentials: Cartography</div>
+            <div class="book-sub">Making Maps That Work</div>
+          </a>
+          <a href="pdfs/gis_essentials_cartography.pdf" download class="book-action">DOWNLOAD FREE PDF</a>
+        </div>
+
+        <div class="book-card">
+          <a href="pdfs/i_dont_want_to_learn_python.pdf" download class="book-cover-link">
+            <img src="covers/dont_want_to_learn_python.jpg" alt="Cover of I Don&rsquo;t Want to Learn Python" />
+            <div class="book-title">I Don&rsquo;t Want to Learn Python</div>
+            <div class="book-sub">Python Scripting with AI</div>
+          </a>
+          <a href="pdfs/i_dont_want_to_learn_python.pdf" download class="book-action">DOWNLOAD FREE PDF</a>
         </div>
 
       </div>
 
       <hr class="section-divider" />
 
-      <!-- TIER 2: BOOKS FOR SALE (GEOSPATIAL & AI) -->
-      <div class="left-subheading">BOOKS FOR SALE</div>
+      <div class="left-subheading">TEXTS AVAILABLE ON AMAZON KINDLE</div>
       <div class="book-grid-2">
 
-        <!-- Geospatial Book 1: GeoAI in QGIS -->
         <div class="book-card">
-          <a href="https://amazon.com" target="_blank" rel="noopener" class="book-cover-link">
-            <img src="geoai_in_qgis.jpg" alt="GEOAI IN QGIS" />
-            <div class="book-title">GEOAI IN QGIS</div>
-            <div class="book-sub">PRINT &amp; KINDLE</div>
+          <a href="https://www.amazon.com/dp/B0HTKCYNMF" target="_blank" rel="noopener" class="book-cover-link">
+            <img src="covers/geoai_in_qgis.jpg" alt="Cover of GeoAI in QGIS" />
+            <div class="book-title">GeoAI in QGIS</div>
           </a>
-          <a href="https://amazon.com" target="_blank" rel="noopener" class="book-action amazon">AMAZON</a>
+          <div class="book-price">EBOOK: <strong>See Amazon</strong></div>
+          <div class="book-price">PAPERBACK: <strong>$24.94</strong></div>
+          <a href="https://www.amazon.com/dp/B0HTKCYNMF" target="_blank" rel="noopener" class="book-action amazon">BUY ON AMAZON</a>
         </div>
 
-        <!-- Geospatial Book 2: Application of Theory (Educator's Desktop Edition) -->
         <div class="book-card">
-          <a href="https://amazon.com" target="_blank" rel="noopener" class="book-cover-link">
-            <img src="application_of_theory_educator.jpg" alt="APPLICATION OF THEORY: LEARNING GEOGRAPHIC INFORMATION SYSTEMS" />
-            <div class="book-title">APPLICATION OF THEORY: LEARNING GIS</div>
-            <div class="book-sub">PRINT EDITION</div>
+          <a href="https://www.amazon.com/s?k=9798147691083" target="_blank" rel="noopener" class="book-cover-link">
+            <img src="covers/application_of_theory_educator.jpg" alt="Cover of Application of Theory: Learning Geographic Information Systems" />
+            <div class="book-title">Application of Theory: Learning Geographic Information Systems</div>
+            <div class="book-sub">Educator&rsquo;s Desktop Edition</div>
           </a>
-          <a href="https://amazon.com" target="_blank" rel="noopener" class="book-action amazon">AMAZON</a>
+          <div class="book-price">PAPERBACK: <strong>$34.88</strong></div>
+          <a href="https://www.amazon.com/s?k=9798147691083" target="_blank" rel="noopener" class="book-action amazon">BUY ON AMAZON</a>
         </div>
 
-        <!-- Geospatial Book 3: Crossing the Geospatial Divide -->
         <div class="book-card">
-          <a href="https://amazon.com" target="_blank" rel="noopener" class="book-cover-link">
-            <img src="crossing_the_geospatial_divide.jpg" alt="CROSSING THE GEOSPATIAL DIVIDE" />
-            <div class="book-title">CROSSING THE GEOSPATIAL DIVIDE</div>
-            <div class="book-sub">PRINT &amp; KINDLE</div>
+          <a href="https://www.amazon.com/dp/B0H4VT8YQB" target="_blank" rel="noopener" class="book-cover-link">
+            <img src="covers/crossing_the_geospatial_divide.jpg" alt="Cover of Crossing the Geospatial Divide" />
+            <div class="book-title">Crossing the Geospatial Divide</div>
           </a>
-          <a href="https://amazon.com" target="_blank" rel="noopener" class="book-action amazon">AMAZON</a>
+          <div class="book-price">EBOOK: <strong>$2.99</strong></div>
+          <div class="book-price">PAPERBACK: <strong>$9.99</strong></div>
+          <a href="https://www.amazon.com/dp/B0H4VT8YQB" target="_blank" rel="noopener" class="book-action amazon">BUY ON AMAZON</a>
         </div>
 
       </div>
 
       <hr class="section-divider" />
 
-      <!-- TIER 3: SCIENCE FICTION (THE ENDURING UNIVERSE) -->
       <div class="left-subheading">SCIENCE FICTION</div>
       <div class="book-grid-2">
 
-        <!-- Sci-Fi Book 1: Enduring: The Fall of Earth -->
         <div class="book-card">
-          <a href="https://amazon.com" target="_blank" rel="noopener" class="book-cover-link">
-            <img src="enduring_fall_of_earth.jpg" alt="ENDURING: THE FALL OF EARTH" />
-            <div class="book-title">ENDURING: THE FALL OF EARTH</div>
+          <a href="https://www.amazon.com/dp/B0HJ4PHMY9" target="_blank" rel="noopener" class="book-cover-link">
+            <img src="covers/enduring_fall_of_earth.jpg" alt="Cover of Enduring: The Fall of Earth" />
+            <div class="book-title">Enduring: The Fall of Earth</div>
           </a>
-          <a href="https://amazon.com" target="_blank" rel="noopener" class="book-action amazon">AMAZON</a>
+          <div class="book-price">EBOOK: <strong>See Amazon</strong></div>
+          <div class="book-price">PAPERBACK: <strong>See Amazon</strong></div>
+          <a href="https://www.amazon.com/dp/B0HJ4PHMY9" target="_blank" rel="noopener" class="book-action amazon">BUY ON AMAZON</a>
         </div>
 
-        <!-- Sci-Fi Book 2: Emergence: Traitors, Gun Runners and Kin -->
         <div class="book-card">
-          <a href="https://amazon.com" target="_blank" rel="noopener" class="book-cover-link">
-            <img src="emergence_traitors.jpg" alt="EMERGENCE: TRAITORS, GUN RUNNERS AND KIN" />
-            <div class="book-title">EMERGENCE: TRAITORS, GUN RUNNERS &amp; KIN</div>
+          <a href="https://www.amazon.com/dp/B0HKBMW5YL" target="_blank" rel="noopener" class="book-cover-link">
+            <img src="covers/emergence_traitors.jpg" alt="Cover of Emergence: Traitors, Gun Runners and Kin" />
+            <div class="book-title">Emergence: Traitors, Gun Runners and Kin</div>
           </a>
-          <a href="https://amazon.com" target="_blank" rel="noopener" class="book-action amazon">AMAZON</a>
+          <div class="book-price">EBOOK: <strong>$2.99</strong></div>
+          <div class="book-price">PAPERBACK: <strong>$9.99</strong></div>
+          <a href="https://www.amazon.com/dp/B0HKBMW5YL" target="_blank" rel="noopener" class="book-action amazon">BUY ON AMAZON</a>
         </div>
 
-        <!-- Sci-Fi Book 3: Emergence: From the Steppes to the Stars -->
         <div class="book-card">
-          <a href="https://amazon.com" target="_blank" rel="noopener" class="book-cover-link">
-            <img src="emergence_steppes_to_stars.jpg" alt="EMERGENCE: FROM THE STEPPES TO THE STARS" />
-            <div class="book-title">EMERGENCE: FROM THE STEPPES TO THE STARS</div>
+          <a href="https://www.amazon.com/dp/B0HNF65F41" target="_blank" rel="noopener" class="book-cover-link">
+            <img src="covers/emergence_steppes_to_stars.jpg" alt="Cover of Emergence: From the Steppes to the Stars" />
+            <div class="book-title">Emergence: From the Steppes to the Stars</div>
+            <div class="book-sub">The Legend of Yancy Yeskovich</div>
           </a>
-          <a href="https://amazon.com" target="_blank" rel="noopener" class="book-action amazon">AMAZON</a>
+          <div class="book-price">EBOOK: <strong>$2.99</strong></div>
+          <div class="book-price">PAPERBACK: <strong>$9.99</strong></div>
+          <a href="https://www.amazon.com/dp/B0HNF65F41" target="_blank" rel="noopener" class="book-action amazon">BUY ON AMAZON</a>
         </div>
 
-        <!-- Sci-Fi Book 4: Emergence: A Hardscrabble Space Life -->
         <div class="book-card">
-          <a href="https://amazon.com" target="_blank" rel="noopener" class="book-cover-link">
-            <img src="emergence_hardscrabble.jpg" alt="EMERGENCE: A HARDSCRABBLE SPACE LIFE" />
-            <div class="book-title">EMERGENCE: A HARDSCRABBLE SPACE LIFE</div>
+          <a href="https://www.amazon.com/dp/B0HKBXXD8Y" target="_blank" rel="noopener" class="book-cover-link">
+            <img src="covers/emergence_hardscrabble.jpg" alt="Cover of Emergence: A Hardscrabble Space Life" />
+            <div class="book-title">Emergence: A Hardscrabble Space Life</div>
           </a>
-          <a href="https://amazon.com" target="_blank" rel="noopener" class="book-action amazon">AMAZON</a>
+          <div class="book-price">EBOOK: <strong>$2.99</strong></div>
+          <div class="book-price">PAPERBACK: <strong>$9.99</strong></div>
+          <a href="https://www.amazon.com/dp/B0HKBXXD8Y" target="_blank" rel="noopener" class="book-action amazon">BUY ON AMAZON</a>
         </div>
 
       </div>
@@ -360,8 +395,9 @@
     </div>
   </aside>
 
-  <!-- CENTER 50% COLUMN: MAIN SHOWCASE -->
+  <!-- CENTER 50% COLUMN: BIO OVER GLOBE BACKGROUND -->
   <main class="col-center">
+    <div class="globe" aria-hidden="true"><div></div></div>
     <header>
       <h1>DR. MICHAEL B. HARMAN</h1>
       <p class="subtitle">TEACHING ASSOCIATE PROFESSOR OF GEOGRAPHY &bull; APPLIED SCIENTIST &bull; AUTHOR</p>
@@ -376,13 +412,6 @@
         Alongside developing open-access GIScience textbooks and practical geospatial desk references, he writes space opera science fiction set in <em>The Enduring Universe</em>.
       </p>
     </section>
-
-    <section class="center-section">
-      <h2>FEATURED SHOWCASE</h2>
-      <div class="showcase-frame">
-        MAIN SHOWCASE AREA (50% WIDTH) &mdash; READY FOR FEATURED MAPS, IMAGES, OR PROJECT HIGHLIGHTS
-      </div>
-    </section>
   </main>
 
   <!-- RIGHT 25% COLUMN: SECONDARY SIDEBAR -->
@@ -391,8 +420,9 @@
     <div class="right-section">
       <h2>AUTHOR &amp; ACADEMIC LINKS</h2>
       <ul class="right-list">
-        <li><a href="https://amazon.com" target="_blank" rel="noopener">AMAZON AUTHOR STORE</a></li>
-        <li><a href="https://github.com" target="_blank" rel="noopener">GITHUB REPOSITORIES</a></li>
+        <li><a href="https://www.amazon.com/dp/B0HTSCKWQG" target="_blank" rel="noopener">APPLIED GEOSPATIAL SCIENCE COLLECTION ON AMAZON</a></li>
+        <li><a href="https://www.amazon.com/dp/B0HKBSWRC2" target="_blank" rel="noopener">THE ENDURING UNIVERSE SERIES ON AMAZON</a></li>
+        <li><a href="https://github.com/DocHarman?tab=repositories" target="_blank" rel="noopener">GITHUB REPOSITORIES</a></li>
       </ul>
     </div>
 
@@ -400,8 +430,8 @@
       <h2>GIS DATASETS &amp; PLUGINS</h2>
       <p>Public GeoPackages, student lab datasets, and open-source QGIS workflow scripts.</p>
       <ul class="right-list">
-        <li><a href="#">STUDENT LAB DATASETS (COMING SOON)</a></li>
-        <li><a href="#">CUSTOM QGIS PLUGINS (COMING SOON)</a></li>
+        <li>STUDENT LAB DATASETS (COMING SOON)</li>
+        <li>CUSTOM QGIS PLUGINS (COMING SOON)</li>
       </ul>
     </div>
 
