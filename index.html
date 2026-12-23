@@ -322,8 +322,8 @@
     .badges {
       container-type: inline-size;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
+      flex-direction: column;
+      align-items: center;
       gap: 1rem;
       margin: 1.25rem 0;
     }
@@ -333,8 +333,9 @@
       max-width: calc(50% - 0.5rem);
       height: auto;
     }
-    .badge:first-child {
-      margin: 0 25%;
+    a.badge {
+      width: 53%;
+      max-width: 173px;
     }
     .badge-row {
       display: flex;
@@ -638,7 +639,7 @@
     <p class="link-note">Great free geospatial courses and resources:<br />Courtesy of Dr. Aaron Maxwell</p>
     <a class="link-banner video" href="https://www.youtube.com/playlist?list=PLNK-VOnd8CRKBWatf3QUFRc1x_JwzcMhY" target="_blank" rel="noopener"><img src="images/youtube_banner.jpg" alt="Dr. Harman's GIS videos on YouTube" /></a>
     <p class="link-note">My GIS Videos on YouTube:<br />Help with tricky topics and the online master&rsquo;s</p>
-    <!-- BADGES: ADD ONE .badge PER BADGE, TWO PER ROW -->
+    <!-- BADGES: ADD ONE .badge PER BADGE, STACKED -->
     <div class="badges">
       <svg class="badge" viewBox="0 0 200 200" role="img" aria-label="Number 1 new release in remote sensing, 12/23/26">
         <polygon points="100.0,3.0 107.9,9.3 116.8,4.5 123.6,12.1 133.2,8.8 138.5,17.5 148.5,16.0 152.2,25.5 162.4,25.7 164.3,35.7 174.3,37.6 174.5,47.8 184.0,51.5 182.5,61.5 191.2,66.8 187.9,76.4 195.5,83.2 190.7,92.1 197.0,100.0 190.7,107.9 195.5,116.8 187.9,123.6 191.2,133.2 182.5,138.5 184.0,148.5 174.5,152.2 174.3,162.4 164.3,164.3 162.4,174.3 152.2,174.5 148.5,184.0 138.5,182.5 133.2,191.2 123.6,187.9 116.8,195.5 107.9,190.7 100.0,197.0 92.1,190.7 83.2,195.5 76.4,187.9 66.8,191.2 61.5,182.5 51.5,184.0 47.8,174.5 37.6,174.3 35.7,164.3 25.7,162.4 25.5,152.2 16.0,148.5 17.5,138.5 8.8,133.2 12.1,123.6 4.5,116.8 9.3,107.9 3.0,100.0 9.3,92.1 4.5,83.2 12.1,76.4 8.8,66.8 17.5,61.5 16.0,51.5 25.5,47.8 25.7,37.6 35.7,35.7 37.6,25.7 47.8,25.5 51.5,16.0 61.5,17.5 66.8,8.8 76.4,12.1 83.2,4.5 92.1,9.3" fill="#eaaa00" />
