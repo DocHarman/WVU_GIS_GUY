@@ -284,6 +284,27 @@
     .coming-soon p:last-child {
       margin-bottom: 0;
     }
+    .coming-books {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-top: 0.9rem;
+      text-align: center;
+    }
+    .coming-books > div {
+      min-width: 0;
+    }
+    .coming-books img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid rgba(0, 0, 0, 0.45);
+    }
+    .coming-soon .coming-date {
+      margin-top: 0.75rem;
+      font-size: 0.8rem;
+      text-align: center;
+    }
     .center-row {
       display: flex;
       align-items: flex-start;
@@ -709,6 +730,22 @@
       <h2>COMING SOON</h2>
       <img class="mountain-banner" src="images/mountain_banner.png" width="805" height="79" alt="MountAIn" />
       <p>MountAIn is an AI-based interface for running certain spatial analysis tools from the SAGA GIS command line. A beta version is coming soon, and we&rsquo;ll be asking people to give it a test run.</p>
+    </section>
+
+    <section class="coming-soon" aria-label="Coming soon: new books">
+      <h2>COMING SOON</h2>
+      <div class="coming-books">
+        <div style="flex: 616 1 0">
+          <img src="covers/practical_lab_exercises.jpg" width="616" height="795" alt="Cover of Practical Lab Exercises for GIS Skill Development" />
+          <div class="book-title">Practical Lab Exercises for GIS Skill Development</div>
+        </div>
+        <div style="flex: 516 1 0">
+          <img src="covers/keep_the_data_here.jpg" width="406" height="626" alt="Cover of Keep the Data Here" />
+          <div class="book-title">Keep the Data Here</div>
+          <div class="book-sub">A Practical Guide to Running AI on Your Own Computer</div>
+        </div>
+      </div>
+      <p class="coming-date">January 2027</p>
     </section>
 
     </div>
