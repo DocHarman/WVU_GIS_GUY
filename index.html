@@ -768,28 +768,20 @@
       }
     })();
   </script>
-  <!-- Counts clicks on the free textbook links and shows each total. Totals are kept at
-       https://abacus.jasoncameron.dev/get/docharman-free-textbooks/NAME (NAME = PDF file name without .pdf) -->
+  <!-- Counts clicks on the free textbook links. Read the totals at
+       https://docharman.github.io/WVU_GIS_GUY/downloads.html -->
   <script>
-    document.querySelectorAll('.book-action[href^="pdfs/"]').forEach(function (button) {
-      var name = button.getAttribute("href").slice("pdfs/".length).replace(/\.pdf$/, "");
-      var api = "https://abacus.jasoncameron.dev/";
-      var path = "/docharman-free-textbooks/" + name;
-      var options = { credentials: "omit", referrerPolicy: "no-referrer" };
-      var line = document.createElement("div");
-      line.className = "book-sub";
-      function show(data) {
-        if (typeof data.value !== "number") return;
-        line.textContent = "Downloads: " + data.value.toLocaleString("en-US");
-        button.after(line);
-      }
-      function call(action, extra) {
-        fetch(api + action + path, Object.assign({}, options, extra))
-          .then(function (r) { return r.json(); }).then(show).catch(function () {});
-      }
-      call("get", { cache: "no-store" });
-      button.closest(".book-card").querySelectorAll('a[href^="pdfs/"]').forEach(function (link) {
-        link.addEventListener("click", function () { call("hit", { keepalive: true }); });
+    document.querySelectorAll('a[href^="pdfs/"]').forEach(function (link) {
+      var name = link.getAttribute("href").slice("pdfs/".length).replace(/\.pdf$/, "");
+      link.addEventListener("click", function () {
+        try {
+          fetch("https://abacus.jasoncameron.dev/hit/docharman-free-textbooks/" + name, {
+            mode: "no-cors",
+            keepalive: true,
+            credentials: "omit",
+            referrerPolicy: "no-referrer"
+          }).catch(function () {});
+        } catch (e) {}
       });
     });
   </script>
