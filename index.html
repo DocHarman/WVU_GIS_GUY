@@ -768,8 +768,8 @@
       }
     })();
   </script>
-  <!-- Counts clicks on the free textbook links. Read the totals at
-       https://docharman.github.io/WVU_GIS_GUY/downloads.html -->
+  <!-- Counts clicks on the free textbook links. Monthly totals are saved in
+       download_counts.csv by .github/workflows/download-counts.yml -->
   <script>
     document.querySelectorAll('a[href^="pdfs/"]').forEach(function (link) {
       var name = link.getAttribute("href").slice("pdfs/".length).replace(/\.pdf$/, "");

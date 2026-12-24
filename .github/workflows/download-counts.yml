@@ -1,0 +1,40 @@
+name: Save download counts
+
+# Saves the running totals of free textbook download clicks once a month, because
+# the counter service drops a counter that gets no clicks for about 24 weeks.
+on:
+  schedule:
+    - cron: "17 9 1 * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/download-counts.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add a row of totals
+        run: |
+          file=download_counts.csv
+          books="application_of_theory_student_edition open_source_giscience_with_qgis gis_essentials_cartography i_dont_want_to_learn_python"
+          [ -f "$file" ] || echo "date,$(echo $books | tr ' ' ',')" > "$file"
+          row=$(date -u +%F)
+          for book in $books; do
+            count=$(curl -s --retry 5 --retry-all-errors --max-time 20 "https://abacus.jasoncameron.dev/get/docharman-free-textbooks/$book" | jq -r '.value // empty' || true)
+            row="$row,$count"
+          done
+          echo "$row" >> "$file"
+          cat "$file"
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add download_counts.csv
+          git commit -m "Save download counts"
+          git pull --rebase origin main
+          git push
