@@ -503,39 +503,35 @@
       <div class="book-grid-2">
 
         <div class="book-card">
-          <a href="pdfs/application_of_theory_student_edition.pdf" class="book-cover-link">
+          <a href="pdfs/application_of_theory_student_edition.pdf" download class="book-cover-link">
             <img src="covers/application_of_theory_student.jpg" alt="Cover of Application of Theory: Learning Geographic Information Systems" />
             <div class="book-title">Application of Theory: Learning Geographic Information Systems</div>
             <div class="book-sub">Student Edition</div>
           </a>
-          <a href="pdfs/application_of_theory_student_edition.pdf" class="book-action">DOWNLOAD FREE PDF</a>
         </div>
 
         <div class="book-card">
-          <a href="pdfs/open_source_giscience_with_qgis.pdf" class="book-cover-link">
+          <a href="pdfs/open_source_giscience_with_qgis.pdf" download class="book-cover-link">
             <img src="covers/open_source_gis.jpg" alt="Cover of Open Source Geographic Information Science" />
             <div class="book-title">Open Source Geographic Information Science</div>
             <div class="book-sub">An Introduction with QGIS</div>
           </a>
-          <a href="pdfs/open_source_giscience_with_qgis.pdf" class="book-action">DOWNLOAD FREE PDF</a>
         </div>
 
         <div class="book-card">
-          <a href="pdfs/gis_essentials_cartography.pdf" class="book-cover-link">
+          <a href="pdfs/gis_essentials_cartography.pdf" download class="book-cover-link">
             <img src="covers/gis_essentials_cartography.jpg" alt="Cover of GIS Essentials: Cartography" />
             <div class="book-title">GIS Essentials: Cartography</div>
             <div class="book-sub">Making Maps That Work</div>
           </a>
-          <a href="pdfs/gis_essentials_cartography.pdf" class="book-action">DOWNLOAD FREE PDF</a>
         </div>
 
         <div class="book-card">
-          <a href="pdfs/i_dont_want_to_learn_python.pdf" class="book-cover-link">
+          <a href="pdfs/i_dont_want_to_learn_python.pdf" download class="book-cover-link">
             <img src="covers/dont_want_to_learn_python.jpg" alt="Cover of I Don&rsquo;t Want to Learn Python" />
             <div class="book-title">I Don&rsquo;t Want to Learn Python</div>
             <div class="book-sub">Python Scripting with AI</div>
           </a>
-          <a href="pdfs/i_dont_want_to_learn_python.pdf" class="book-action">DOWNLOAD FREE PDF</a>
         </div>
 
       </div>
@@ -768,30 +764,20 @@
       }
     })();
   </script>
-  <!-- Counts clicks on the free textbook links, then downloads the file from books/.
-       Each pdfs/NAME.pdf address is a small page that counts direct visits itself.
-       Monthly totals are saved in download_counts.csv by .github/workflows/download-counts.yml -->
+  <!-- Counts clicks on the free textbook links. Monthly totals are saved in
+       download_counts.csv by .github/workflows/download-counts.yml -->
   <script>
     document.querySelectorAll('a[href^="pdfs/"]').forEach(function (link) {
-      var file = link.getAttribute("href").slice("pdfs/".length);
-      link.addEventListener("click", function (event) {
-        // A new tab or window opens the pdfs/ address, which does its own counting.
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
+      var name = link.getAttribute("href").slice("pdfs/".length).replace(/\.pdf$/, "");
+      link.addEventListener("click", function () {
         try {
-          fetch("https://abacus.jasoncameron.dev/hit/docharman-free-textbooks/" + file.replace(/\.pdf$/, ""), {
+          fetch("https://abacus.jasoncameron.dev/hit/docharman-free-textbooks/" + name, {
             mode: "no-cors",
             keepalive: true,
             credentials: "omit",
             referrerPolicy: "no-referrer"
           }).catch(function () {});
         } catch (e) {}
-        var download = document.createElement("a");
-        download.href = "books/" + file;
-        download.download = file;
-        document.body.appendChild(download);
-        download.click();
-        download.remove();
       });
     });
   </script>
