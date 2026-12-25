@@ -769,10 +769,12 @@
   <script>
     document.querySelectorAll('a[href^="pdfs/"]').forEach(function (link) {
       var name = link.getAttribute("href").slice("pdfs/".length).replace(/\.pdf$/, "");
-      link.addEventListener("click", function () {
+      link.addEventListener("click", function (event) {
+        if (event.detail > 1) return; // the second half of a double-click is the same download
         try {
           fetch("https://abacus.jasoncameron.dev/hit/docharman-free-textbooks/" + name, {
             mode: "no-cors",
+          cache: "no-store", // without this, quick repeat clicks are counted extra
             keepalive: true,
             credentials: "omit",
             referrerPolicy: "no-referrer"
